@@ -1,6 +1,0 @@
-{
-  // Static files only: no Worker script, so requests stay free.
-  "name": "oddments",
-  "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./docs" }
-}

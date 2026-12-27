@@ -1,16 +1,37 @@
 # Oddments
 
 A swipeable deck of short idea cards, with deep dives. It installs from Chrome as an app and works offline.
+Live at https://oddments.ryancodner.com, served free by GitHub Pages from `main`, folder `/docs`. A push to `main` goes live.
 
-- `docs/index.html`: the whole app, including the cards (list `C`) and deep dives (list `D`)
-- `docs/manifest.webmanifest`, `icon-192.png`, `icon-512.png`: name and icon for installing
-- `docs/sw.js`: offline support
+- `docs/index.html`: the app
+- `docs/cards.json`: every card and deep dive
+- `docs/sw.js`, `docs/manifest.webmanifest`, icons: installing and offline use
+- `tools/add_cards.py`: adds new cards and checks the file
 
-## Hosting
+## Rules
 
-Static files only, on free plans. Do not add a server script, database or paid add-on.
+- Never change or reuse a card id, and never remove a card: saved and seen cards rely on ids.
+- Static files only. Nothing that could cost money.
+- The repo and app are public. No personal details in cards, code or commits.
+- Leave `docs/CNAME` alone.
 
-- GitHub Pages: deploy from branch `main`, folder `/docs`
-- Cloudflare: `wrangler.jsonc` serves the same `docs` folder
+## Adding cards
 
-Saved cards stay in the browser on each device. Card ids must not change, or saved cards are lost.
+Write a list to a file outside the repo, then run `python3 tools/add_cards.py new.json`. It fills in `id` and `added`, and saves nothing if anything is wrong.
+
+```json
+[{"topic": "dino", "title": "Short and surprising", "body": "Two to four plain sentences.", "tip": "One line: a twist, or something to try.",
+  "src": ["Site name", "https://..."],
+  "deep": {"s": [["Heading", "Paragraph"]], "l": [["Site: page title", "https://..."]]}}]
+```
+
+Topics: `astro` astronomy, `elec` electronics, `psych` psychology, `demon` demonology, `myth` mythology, `ocean`, `sound`, `myst` unsolved mysteries, `anc` ancient history, `belief` religion and spirituality, `phys` physics, `ozh` Australian history, `ozp` Australian politics, `dino` dinosaurs, `tech` technology, `ai` AI.
+
+- `src` is required, and must be a page that was actually found and supports the card. Prefer museums, universities, agencies, journals and good news outlets.
+- `deep` is optional: 3 or 4 sections of 30 to 60 words, 2 or 3 sources.
+- Limits: title 55 characters, body 265, tip 130. Plain text, no HTML.
+- Voice: friendly, plain Australian English, for a curious adult. Own words, never copied from the source.
+- Say so when something is debated or uncertain. No clickbait.
+- Australian politics: how things work and what happened, taking no side. Religion and Aboriginal culture: respectful, and nothing that isn't meant for outsiders.
+- Demonology is folklore and history, not rituals.
+- Check existing titles and bodies first, so no fact repeats.

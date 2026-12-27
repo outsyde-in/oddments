@@ -1,5 +1,5 @@
 // Newest version when online, saved copy when offline.
-const N='oddments-1',F=['./','manifest.webmanifest','icon-192.png','icon-512.png'];
+const N='oddments-2',F=['./','cards.json','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(N).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('oddments-')&&x!==N).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);

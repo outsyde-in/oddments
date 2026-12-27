@@ -2,17 +2,17 @@
 
 A swipeable deck of short idea cards, with deep dives. It installs from Chrome as an app and works offline.
 
-- `index.html`: the whole app, including the cards (list `C`) and deep dives (list `D`)
-- `manifest.webmanifest`, `icon-192.png`, `icon-512.png`: name and icon for installing
-- `sw.js`: offline support
+- `public/index.html`: the whole app, including the cards (list `C`) and deep dives (list `D`)
+- `public/manifest.webmanifest`, `icon-192.png`, `icon-512.png`: name and icon for installing
+- `public/sw.js`: offline support
 
 ## Hosting
 
-Plain static files, hosted free on Cloudflare Pages. No Functions, databases or paid add-ons.
+Static files on Cloudflare's Free plan. There is no Worker script, database or paid add-on, and none should be added.
 
+- Project name: `oddments` (must match `name` in `wrangler.jsonc`)
 - Production branch: `main`
-- Framework preset: None
 - Build command: leave empty
-- Build output directory: `/`
+- Deploy command: `npx wrangler deploy`
 
 Saved cards stay in the browser on each device. Card ids must not change, or saved cards are lost.

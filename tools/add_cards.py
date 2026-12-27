@@ -9,7 +9,7 @@ new.json is a list of cards. id and added are filled in here, so leave them out.
 import json, re, sys, datetime, pathlib
 P = pathlib.Path(__file__).resolve().parent.parent / 'docs' / 'cards.json'
 PREFIX = dict(astro='a', elec='e', psych='p', demon='d', myth='m', ocean='o', sound='s', myst='u',
-              anc='h', belief='b', phys='y', ozh='z', ozp='v', dino='r', tech='t', ai='i')
+              anc='h', belief='b', phys='y', ozh='z', ozp='v', dino='r', tech='t', ai='i', wild='w')
 
 def problems(cards):
     out, ids, titles = [], set(), set()
@@ -24,6 +24,8 @@ def problems(cards):
         if t in titles: bad('title used twice')
         ids.add(n); titles.add(t)
         if c['topic'] not in PREFIX: bad('unknown topic ' + c['topic'])
+        if (c['topic'] == 'wild') != bool(c.get('label')): bad('wild cards need a label, other topics must not have one')
+        if len(c.get('label') or '') > 24: bad('label over 24 characters')
         if len(c['title']) > 55: bad('title over 55 characters')
         if len(c['body']) > 265: bad(f"body is {len(c['body'])} characters, limit 265")
         if len(c['tip']) > 130: bad(f"tip is {len(c['tip'])} characters, limit 130")

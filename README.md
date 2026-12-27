@@ -25,7 +25,9 @@ Write a list to a file outside the repo, then run `python3 tools/add_cards.py ne
   "deep": {"s": [["Heading", "Paragraph"]], "l": [["Site: page title", "https://..."]]}}]
 ```
 
-Topics: `astro` astronomy, `elec` electronics, `psych` psychology, `demon` demonology, `myth` mythology, `ocean`, `sound`, `myst` unsolved mysteries, `anc` ancient history, `belief` religion and spirituality, `phys` physics, `ozh` Australian history, `ozp` Australian politics, `dino` dinosaurs, `tech` technology, `ai` AI.
+Topics: `astro` astronomy, `elec` electronics, `psych` psychology, `demon` demonology, `myth` mythology, `ocean`, `sound`, `myst` unsolved mysteries, `anc` ancient history, `belief` religion and spirituality, `phys` physics, `ozh` Australian history, `ozp` Australian politics, `dino` dinosaurs, `tech` technology, `ai` AI, `wild` surprise topics.
+
+`wild` is for fields outside the other topics, so readers meet things they never thought to look up: food science, words, maps, insects, weather, colour, knots, money, sport, architecture, plants, games and so on. Each one also needs `"label"`, the name of its field (24 characters at most), which shows on the card. Keep choosing new fields.
 
 - `src` is required, and must be a page that was actually found and supports the card. Prefer museums, universities, agencies, journals and good news outlets.
 - `deep` is optional: 3 or 4 sections of 30 to 60 words, 2 or 3 sources.

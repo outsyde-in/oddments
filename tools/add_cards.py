@@ -9,7 +9,7 @@ new.json is a list of cards. id and added are filled in here, so leave them out.
 import json, re, sys, datetime, pathlib
 P = pathlib.Path(__file__).resolve().parent.parent / 'docs' / 'cards.json'
 PREFIX = dict(astro='a', elec='e', psych='p', demon='d', myth='m', ocean='o', sound='s', myst='u',
-              anc='h', belief='b', phys='y', ozh='z', ozp='v', dino='r', tech='t', ai='i', wild='w')
+              anc='h', belief='b', phys='y', ozh='z', ozp='v', dino='r', tech='t', ai='i', wild='w', dil='c')
 
 def problems(cards):
     out, ids, titles = [], set(), set()
@@ -26,6 +26,16 @@ def problems(cards):
         if c['topic'] not in PREFIX: bad('unknown topic ' + c['topic'])
         if (c['topic'] == 'wild') != bool(c.get('label')): bad('wild cards need a label, other topics must not have one')
         if len(c.get('label') or '') > 24: bad('label over 24 characters')
+        ch = c.get('choices')
+        if (c['topic'] == 'dil') != bool(ch): bad('dilemmas need choices, other topics must not have them')
+        if ch:
+            if len(ch) != 2 or any(len(x) != 2 for x in ch): bad('needs exactly 2 choices, each [label, case]')
+            else:
+                for x in ch:
+                    if len(x[0]) > 30: bad('choice label over the 30 character limit')
+                    if len(x[1]) > 150: bad(f"case is {len(x[1])} characters, limit 150")
+                if max(len(x[1]) for x in ch) > 1.6 * min(len(x[1]) for x in ch): bad('give both sides about the same space')
+            if len(c['body']) > 215: bad('dilemma body over the 215 character limit')
         if len(c['title']) > 55: bad('title over 55 characters')
         if len(c['body']) > 265: bad(f"body is {len(c['body'])} characters, limit 265")
         if len(c['tip']) > 130: bad(f"tip is {len(c['tip'])} characters, limit 130")

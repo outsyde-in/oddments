@@ -19,7 +19,7 @@ button{font:600 15px Figtree,system-ui,sans-serif;color:inherit;border:0;backgro
 :focus-visible{outline:3px solid #e8447a;outline-offset:2px}
 .astro{--c:#1c2f86;--t:#fff;--h:#ffd9c2}.elec{--c:#0b6650;--t:#fff;--h:#ffc59b}.psych{--c:#f7a8b8;--t:#35101f;--h:#8c1240}.demon{--c:#861224;--t:#fff;--h:#ffc2b0}
 .myth{--c:#f4bb3a;--t:#2b1a02;--h:#7a2c05}.ocean{--c:#00607d;--t:#fff;--h:#a8f0e4}.sound{--c:#cbbcff;--t:#1f1440;--h:#5a1f8f}.myst{--c:#34383f;--t:#fff;--h:#ffd98a}
-.anc{--c:#e9d3a6;--t:#2d1c08;--h:#7d3208}.belief{--c:#6a2c82;--t:#fff;--h:#ffd6a0}.phys{--c:#ff9a66;--t:#2e0f02;--h:#6b1d05}.ozh{--c:#a63f1a;--t:#fff;--h:#ffe0a8}.ozp{--c:#8fd3b5;--t:#06281c;--h:#0b5a3e}.dino{--c:#4f6b18;--t:#fff;--h:#f3f0a0}.wild{--c:#ffd9ec;--t:#2a0a3a;--h:#8a1470}.tech{--c:#d3dde6;--t:#111c26;--h:#0a4f91}.ai{--c:#b81c58;--t:#fff;--h:#ffd3e3}
+.anc{--c:#e9d3a6;--t:#2d1c08;--h:#7d3208}.belief{--c:#6a2c82;--t:#fff;--h:#ffd6a0}.phys{--c:#ff9a66;--t:#2e0f02;--h:#6b1d05}.ozh{--c:#a63f1a;--t:#fff;--h:#ffe0a8}.ozp{--c:#8fd3b5;--t:#06281c;--h:#0b5a3e}.dino{--c:#4f6b18;--t:#fff;--h:#f3f0a0}.dil{--c:#dce65a;--t:#1f2408;--h:#5a2b8a}.wild{--c:#ffd9ec;--t:#2a0a3a;--h:#8a1470}.tech{--c:#d3dde6;--t:#111c26;--h:#0a4f91}.ai{--c:#b81c58;--t:#fff;--h:#ffd3e3}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
@@ -50,6 +50,10 @@ article svg.art{display:block;width:100%;height:33%;min-height:120px;flex:none}
 .save{border:2px solid var(--t);border-radius:24px}
 .save[aria-pressed=true]{background:var(--t);color:var(--c)}
 @media(max-height:780px){article svg.art{height:21%;min-height:96px}.txt{padding-top:10px}.txt h2{font-size:26px;margin-bottom:6px}.txt p{font-size:16px;line-height:1.42;margin-bottom:8px}.txt .top{font-size:14px;margin:0}.act{padding:4px 14px 12px}.act button{min-height:44px}}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.pick button{border:2px solid var(--t);border-radius:16px;padding:8px 10px;min-height:52px;line-height:1.2}
+.pick button[aria-pressed=true]{background:var(--t);color:var(--c)}
+.hint{font-weight:600;color:var(--h)}
 .end{background:var(--soft);color:var(--ink);justify-content:center;padding:28px;gap:14px}
 .end h2{font-size:36px}.end p{margin:0}.end small{font-size:14px;color:var(--mid)}
 .end button{background:var(--ink);color:var(--bg);align-self:flex-start}.end .alt{background:none;color:inherit;border:2px solid var(--mid)}
@@ -91,7 +95,7 @@ nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 
 <script>
 {
-const T={astro:'Astronomy',elec:'Electronics',psych:'Psychology',demon:'Demonology',myth:'Mythology',ocean:'The ocean',sound:'Sound',myst:'Unsolved mysteries',anc:'Ancient history',belief:'Religion & spirituality',phys:'Physics',ozh:'Australian history',ozp:'Australian politics',dino:'Dinosaurs',tech:'Technology',ai:'AI',wild:'Surprise topics'};
+const T={astro:'Astronomy',elec:'Electronics',psych:'Psychology',demon:'Demonology',myth:'Mythology',ocean:'The ocean',sound:'Sound',myst:'Unsolved mysteries',anc:'Ancient history',belief:'Religion & spirituality',phys:'Physics',ozh:'Australian history',ozp:'Australian politics',dino:'Dinosaurs',tech:'Technology',ai:'AI',dil:'Dilemmas',wild:'Surprise topics'};
 // Cards live in cards.json. Keep existing ids: saved and seen cards rely on them.
 const C=[],D={},M={},PER=10,BATCH=40;
 
@@ -126,15 +130,16 @@ ozp(r,n){const c=['#0b5a3e','#c3310f','#1d4ed8','#5a1f8f'][n%4],t=-10+r()*20;ret
 dino(r,n){const f=n%2,c=['#e8a33c','#d9653b','#9ccf5a','#e2c94f'][(n>>1)%4];return `<rect width="400" height="200" fill="#cfe39a"/><circle cx="${f?320:80}" cy="50" r="24" fill="#fff6c9"/><path d="M0 200V128L70 84L120 130L180 96L260 136L330 90L400 128V200z" fill="#9dbb58"/><g ${f?'transform="matrix(-1 0 0 1 400 0)"':''}><path d="M20 158Q74 150 108 124Q150 88 206 98Q246 104 262 70Q272 34 300 24Q326 18 340 32Q344 42 328 44Q306 44 298 64Q290 116 250 138V184H230V148Q190 158 152 146V184H132V140Q84 160 20 158z" fill="${c}"/><path d="M108 124Q150 116 200 126Q246 128 268 92Q286 116 250 138V184H242V146Q190 158 152 146V184H144V143Q84 160 20 158Q74 146 108 124z" fill="#000" opacity=".16"/><circle cx="322" cy="31" r="3" fill="#1c2606"/></g><path d="M0 200V180Q110 170 220 180T400 176V200z" fill="#4f6b18"/>`},
 tech(r,n){const x=150+r()*100,c=['#0a4f91','#c3310f','#0b6650','#5a1f8f'][n%4],a=-34+r()*20;return `<rect width="400" height="200" fill="#a9c4da"/><path d="M0 200V166Q120 148 240 164T400 156V200z" fill="#5f7f98"/><path d="M${x-10} 112L${x-34} 184H${x+34}L${x+10} 112z" fill="#33475a"/><g transform="rotate(${a} ${x} 100)"><path d="M${x-74} 78A78 78 0 0 0 ${x+74} 78z" fill="#f7fafc"/><path d="M${x+4} 146A78 78 0 0 0 ${x+74} 78H${x+36}Q${x+30} 118 ${x+4} 146z" fill="#c4d2dd"/><ellipse cx="${x}" cy="78" rx="74" ry="11" fill="#dfe8ef"/><path d="M${x-36} 80L${x} 36L${x+36} 80" fill="none" stroke="#33475a" stroke-width="4"/><circle cx="${x}" cy="34" r="8" fill="${c}"/>${[20,34].map(q=>`<path d="M${x-q} ${34-q*.5}A${q*1.1} ${q*1.1} 0 0 1 ${x+q} ${34-q*.5}" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`).join('')}</g>`},
 ai(r,n){const L=[3,4+n%2,4,2],P=L.map((k,i)=>Array.from({length:k},(_,j)=>[64+i*91,100+(j-(k-1)/2)*(150/Math.max(k,3))+r()*8-4])),c=['#ffd98a','#8ff0dc','#fff'][n%3];let l='';for(let i=0;i<3;i++)P[i].forEach(a=>P[i+1].forEach(b=>{const on=r()>.62;l+=`<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="${on?c:'#d8557f'}" stroke-width="${on?4:2}"/>`}));return `<rect width="400" height="200" fill="#7d0f3a"/>${l}${P.flat().map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="13" fill="${r()>.45?c:'#f07aa2'}"/><circle cx="${p[0]-4}" cy="${p[1]-4}" r="4" fill="#fff" opacity=".8"/>`).join('')}`}});
+X.dil=(r,n)=>{const c=['#e2447c','#1f6fd1','#e8622c','#6a2c82'],a=c[n%4],b=c[(n+1+n%2)%4],x=60+r()*30,y=310+r()*30;return `<rect width="400" height="200" fill="#a9dcef"/><circle cx="${n%2?70:330}" cy="42" r="22" fill="#fff6c9"/><path d="M0 200V112Q100 84 200 104T400 98V200z" fill="#8fbf4a"/><path d="M168 200Q190 158 ${x} 106L${x+16} 104Q214 148 200 172Q190 148 ${y-14} 102L${y+4} 104Q214 158 236 200z" fill="#f4e3b8"/><rect x="194" y="36" width="12" height="122" fill="#5b3a1e"/><rect x="200" y="36" width="6" height="122" fill="#3f2712"/><path d="M190 50H112L92 66L112 82H190z" fill="${a}"/><path d="M210 78H288L308 94L288 110H210z" fill="${b}"/><path d="M126 66h50M224 94h50" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="200" cy="34" r="9" fill="#3f2712"/>`};
 X.wild=(r,n)=>{const c=['#e2447c','#1f6fd1','#f2a52b','#0b8f6a','#6a2c82','#e8622c'],k=mix2(c,r);let o='';for(let i=0;i<8;i++){const x=(i%4)*100,y=(i>>1&&i>3)?100:0,a=k[i%6],b=k[(i+2)%6],q=Math.floor(r()*4);
  o+=`<g transform="translate(${x} ${y}) rotate(${Math.floor(r()*4)*90} 50 50)"><rect width="100" height="100" fill="${a}"/>${['<path d="M0 0A100 100 0 0 1 100 100H0z" fill="@"/>','<circle cx="50" cy="50" r="34" fill="@"/>','<path d="M0 0H100L0 100z" fill="@"/>','<path d="M0 50A50 50 0 0 1 100 50z" fill="@"/><path d="M0 100A50 50 0 0 1 100 100z" fill="@"/>'][q].replaceAll('@',b)}</g>`}return o};
 function mix2(a,r){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-const art=(t,n)=>`<svg class="art" viewBox="0 0 400 200" preserveAspectRatio="xMidY${/dino|tech|ozh|ozp/.test(t)?'Min':'Mid'} slice" aria-hidden="true">${X[t](rnd(n*7919+101),n)}</svg>`;
+const art=(t,n)=>`<svg class="art" viewBox="0 0 400 200" preserveAspectRatio="xMidY${/dino|tech|ozh|ozp|dil/.test(t)?'Min':'Mid'} slice" aria-hidden="true">${X[t](rnd(n*7919+101),n)}</svg>`;
 
 let store={};try{store=JSON.parse(localStorage.getItem('oddments')||'{}')||{}}catch{}
-const saved=new Set(),seen=new Set();let feed=[],feedDay='',latest='';
+const saved=new Set(),seen=new Set();let picked={},feed=[],feedDay='',latest='';
 let view='today',topic='',order=[],L=[],shown=0;
-const keep=()=>{try{localStorage.setItem('oddments',JSON.stringify({saved:[...saved],seen:[...seen],feed,feedDay}))}catch{}};
+const keep=()=>{try{localStorage.setItem('oddments',JSON.stringify({saved:[...saved],seen:[...seen],picked,feed,feedDay}))}catch{}};
 const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 // Next k cards: unseen first, newest batch first, spread across subjects. Once all are seen, the ones seen longest ago.
 function pick(k){const has=new Set(feed),un=mix(C.map(c=>c[0]).filter(i=>!seen.has(i)&&!has.has(i))).sort((a,b)=>(M[b].added||'').localeCompare(M[a].added||'')),out=[];
@@ -147,7 +152,10 @@ function today(){if(feedDay!=stamp()||!feed.length){feed=[];feed=pick(PER);feedD
 const fits=i=>!topic||(topic=='deep'?D[i]:topic=='new'?M[i].added==latest:by[i][1]==topic);
 const ids=()=>view=='today'?[...today()]:order.filter(i=>fits(i)&&(view!='saved'||saved.has(i)));
 const lab=i=>saved.has(i)?'Saved':'Save';
-const card=i=>{const[,t,h,b,p]=by[i];return `<article class="${t}">${art(t,num[i])}<div class="txt"><p class="top">${esc(M[i].label||T[t])}</p><h2>${esc(h)}</h2><p>${esc(b)}</p><p class="tip">${esc(p)}</p>${M[i].src?`<a class="src" href="${url(M[i].src[1])}" target="_blank" rel="noopener">Source: ${esc(M[i].src[0])}</a>`:""}</div><div class="act">${D[i]?`<button class="dive" data-dive="${i}">Deep dive</button>`:""}<button class="save" data-id="${i}" aria-pressed="${saved.has(i)}">${lab(i)}</button></div></article>`};
+const rest=i=>`<p class="tip">${esc(by[i][4])}</p>${M[i].src?`<a class="src" href="${url(M[i].src[1])}" target="_blank" rel="noopener">Source: ${esc(M[i].src[0])}</a>`:''}`;
+// Dilemmas: choose a side first, then see the case for both.
+const choice=i=>{const c=M[i].ch,k=picked[i];return `<div class="pick" role="group" aria-label="Your choice">${c.map((x,n)=>`<button data-pick="${n}" data-for="${i}" aria-pressed="${k===n}">${esc(x[0])}</button>`).join('')}</div>${k===undefined?'<p class="hint">What would you do? Pick one to see both sides.</p>':c.map(x=>`<p><b>Why “${esc(x[0])}”?</b> ${esc(x[1])}</p>`).join('')+rest(i)}`};
+const card=i=>{const[,t,h,b]=by[i];return `<article class="${t}">${art(t,num[i])}<div class="txt"><p class="top">${esc(M[i].label||T[t])}</p><h2>${esc(h)}</h2><p>${esc(b)}</p>${M[i].ch?`<div class="dil-box" data-box="${i}">${choice(i)}</div>`:rest(i)}</div><div class="act">${D[i]?`<button class="dive" data-dive="${i}">Deep dive</button>`:""}<button class="save" data-id="${i}" aria-pressed="${saved.has(i)}">${lab(i)}</button></div></article>`};
 function end(n){
  const note='<small>Cards written by Claude, an AI. Check anything important before relying on it.</small>';
  if(view=='saved'&&!n)return `<article class="end"><h2>Nothing saved here yet</h2><p>Tap Save on anything you want to come back to.</p><button data-go="all">Browse cards</button></article>`;
@@ -184,6 +192,7 @@ deck.onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.go){view=b.dataset.go;topic='';return draw()}
  if('shuf' in b.dataset)return shuf();
  if('more' in b.dataset)return more();
+ if(b.dataset.pick){const f=b.dataset.for,n=+b.dataset.pick;picked[f]=n;keep();const x=b.closest('.dil-box');x.innerHTML=choice(f);x.querySelectorAll('button')[n].focus({preventScroll:true});return}
  if(b.dataset.dive)return open(b.dataset.dive);
  const i=b.dataset.id,on=!saved.has(i);on?saved.add(i):saved.delete(i);keep();marks()};
 $('shuffle').onclick=shuf;$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
@@ -193,9 +202,9 @@ addEventListener('resize',pos);
 let day=new Date().toDateString();document.addEventListener('visibilitychange',()=>{const n=new Date().toDateString();if(!document.hidden&&n!=day){day=n;if(view=='today')draw()}});
 (async()=>{let d;try{const x=await fetch('cards.json');if(!x.ok)throw x.status;d=await x.json()}catch(e){console.warn(e);
   deck.innerHTML='<article class="end"><h2>Cards didn’t load</h2><p>Check your connection, then open the app again.</p></article>';return}
- d.cards.forEach((c,n)=>{if(!T[c.topic])return;const e=[c.id,c.topic,c.title,c.body,c.tip];C.push(e);by[c.id]=e;num[c.id]=n;M[c.id]={added:c.added,src:c.src,label:c.label};if(c.deep)D[c.id]=c.deep;if((c.added||'')>latest)latest=c.added});
+ d.cards.forEach((c,n)=>{if(!T[c.topic])return;const e=[c.id,c.topic,c.title,c.body,c.tip];C.push(e);by[c.id]=e;num[c.id]=n;M[c.id]={added:c.added,src:c.src,label:c.label,ch:c.choices};if(c.deep)D[c.id]=c.deep;if((c.added||'')>latest)latest=c.added});
  order=C.map(c=>c[0]);const ok=a=>(a||[]).filter(i=>by[i]);
- ok(store.saved).forEach(i=>saved.add(i));ok(store.seen).forEach(i=>seen.add(i));feed=ok(store.feed);feedDay=store.feedDay||'';
+ picked=store.picked||{};ok(store.saved).forEach(i=>saved.add(i));ok(store.seen).forEach(i=>seen.add(i));feed=ok(store.feed);feedDay=store.feedDay||'';
  $('newchip').hidden=!latest;
  $('grid').innerHTML=Object.entries(T).map(([k,v])=>`<button class="${k}" data-t="${k}">${v}<small>${C.filter(c=>c[1]==k).length} cards</small></button>`).join('');
  draw()})();
